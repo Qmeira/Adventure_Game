@@ -1,0 +1,62 @@
+module tb_adventure_game();
+
+	logic clk, reset;
+	logic N, S, E, W;
+	logic WIN, DIE;
+	
+	adventure_game DUT(
+		.clk(clk), .reset(reset),
+		.N(N), .S(S), .E(E), .W(W),
+		.WIN(WIN), .DIE(DIE)
+	);
+	
+	always #5 clk = ~clk;
+	
+	task release_buttons();
+		N = 0; S = 0; E = 0; W = 0;
+		#1;
+	endtask
+	
+	initial begin
+		clk = 0;
+		reset = 1;
+		release_buttons();
+		#10;
+		reset = 0;
+		#10;
+		
+		$display("---Starting WIN Scenario---");
+		
+		E = 1; #10; release_buttons();
+		S = 1; #10; release_buttons();
+		W = 1; #10; release_buttons();
+		E = 1; #5; release_buttons();
+		E = 1; #10; release_buttons();
+		
+		#10;
+		
+		if(WIN) $display("VICTORY! You have slain the dragon.");
+		else 	  $display("DEFEAT! Dragon killed you.");
+		
+		#5;
+		
+		$display("---Starting DIE Scenario");
+		
+		reset = 1; #10; reset = 0; #10;
+		
+		E = 1; #10; release_buttons();
+		S = 1; #10;	release_buttons();
+		E = 1; #10; release_buttons();
+		
+		#10;
+		
+		if(WIN) $display("VICTORY! You have slain the dragon.");
+		else 	  $display("DEFEAT! Dragon killed you.");
+		
+		$display("---Test Complete---");
+		
+		#10;
+		$stop;
+	end
+endmodule
+		

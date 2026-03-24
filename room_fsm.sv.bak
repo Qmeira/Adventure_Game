@@ -1,0 +1,47 @@
+typedef enum logic [2:0]{
+	CAVE, TUNNEL, RIVER, STASH, DRAGON, VAULT, GRAVEYARD
+}room_t
+
+room_t current_room, next_room;
+
+always_comb begin
+	next_room = current_room;
+	
+	case(current_room)
+		CAVE:
+			next_room = TUNNEL;
+		
+		TUNNEL:
+			if (S) next_room = RIVER;
+			
+		RIVER:
+			if (N) next_room = TUNNEL;
+			else if (W) next_room = STASH;
+			else if (E) next_room = DRAGON;
+		
+		DRAGON:
+			if (has_sword)
+				next_room = VAULT;
+			else
+				next_room = GRAVEYARD;
+		
+		VAULT:
+			next_room = VAULT;
+		
+		GRAVEYARD:
+			next_room = GRAVEYARD;
+			
+		default:
+			next_room = CAVE;
+		
+		endcase
+end
+
+always_ff @(posedge clk or posedge reset) begin
+	if (reset) begin
+		current_room <= CAVE;
+	end else begin
+		current_room <= next_room;
+	end
+end
+

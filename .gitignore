@@ -1,0 +1,21 @@
+# Quartus generated files and folders
+db/
+incremental_db/
+output_files/
+simulation/
+*.qws
+*.rpt
+*.done
+*.smsg
+*.summary
+
+# QuestaSim / ModelSim generated files
+work/
+transcript
+*.wlf
+*.vcd
+*.do~
+
+# OS generated files
+.DS_Store
+Thumbs.db

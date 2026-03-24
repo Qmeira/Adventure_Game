@@ -1,0 +1,29 @@
+import game_pkg::*;
+
+module adventure_game(
+	input logic clk,
+	input logic reset,
+	input logic N, S, E, W,
+	output logic WIN,
+	output logic DIE
+);
+
+	room_t current_room_wire;
+	logic has_sword_wire;
+	
+	room_fsm U1_Room(
+		.clk(clk), .reset(reset),
+		.N(N), .S(S), .E(E), .W(W),
+		.has_sword(has_sword_wire),
+		.current_room(current_room_wire)
+	);
+	
+	sword_fsm U2_Sword(
+		.clk(clk), .reset(reset),
+		.current_room(current_room_wire),
+		.has_sword(has_sword_wire)
+	);
+	
+	assign WIN = (current_room_wire == VAULT);
+	assign DIE = (current_room_wire == GRAVEYARD);
+endmodule

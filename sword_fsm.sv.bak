@@ -1,0 +1,25 @@
+typedef enum logic{
+	NO_SWORD = 1'b0,
+	HAS_SWORD = 1'b1
+}sword_state_t;
+
+sword_state_t current_sword, next_sword;
+
+alwyas_ff @(posedge clk or posedge reset) begin
+	if (reset) begin
+		current_sword <= NO_SWORD;
+	end else begin
+		current_sword <= next_sword;
+	end
+end
+
+always_comb begin
+	next_sword = current_sword;
+	
+	if(current_room == STASH) begin
+		next_sword = HAS_SWORD;
+	end
+end
+
+logic has_sword;
+assign has_sword = (current_sword == HAS_SWORD);
